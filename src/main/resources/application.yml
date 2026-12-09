@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: crypto-portfolio-tracker
+  data:
+    mongodb:
+      uri: "${MONGODB_URI:mongodb://localhost:27017/crypto_portfolio?serverSelectionTimeoutMS=5000}"
+      auto-index-creation: true
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+server:
+  error:
+    include-message: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
